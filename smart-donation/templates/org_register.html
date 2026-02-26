@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Register Organization</h2>
+  <form method="POST">
+    <label>Organization Name</label>
+    <input type="text" name="org_name" required />
+
+    <label>Type</label>
+    <select name="org_type" required>
+      <option value="orphanage">Orphanage</option>
+      <option value="old-age home">Old-age Home</option>
+      <option value="NGO">NGO</option>
+    </select>
+
+    <label>Address</label>
+    <textarea name="address" required></textarea>
+
+    <label>Contact Person</label>
+    <input type="text" name="contact_person" />
+
+    <label>Contact Phone</label>
+    <input type="text" name="contact_phone" />
+
+    <label>Email</label>
+    <input type="email" name="email" />
+
+    <label>Capacity (approx. beneficiaries)</label>
+    <input type="number" name="capacity" />
+
+    <button type="submit">Register Organization</button>
+  </form>
+</section>
+
+{% if session.get('role') == 'org' and donations %}
+<section class="card">
+  <h2>Current Donations Needing Allocation</h2>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Quantity</th>
+          <th>Contact</th>
+          <th>Pickup Address</th>
+          <th>Pickup Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in donations %}
+        <tr>
+          <td>{{ d["donation_type"]|capitalize }}</td>
+          <td>{{ d["description"] }}</td>
+          <td>
+            {% if d["quantity"] %}
+              {{ d["quantity"] }} {{ d["unit"] or "" }}
+            {% else %}
+              -
+            {% endif %}
+          </td>
+          <td>{{ d["contact_phone"] or "-" }}</td>
+          <td>{{ d["pickup_address"] }}</td>
+          <td>{{ d["pickup_time"] or d["created_at"] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+

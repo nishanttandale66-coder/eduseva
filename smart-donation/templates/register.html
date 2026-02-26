@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Create Account</h2>
+  <form method="POST">
+    <label>Name</label>
+    <input type="text" name="name" required />
+
+    <label>Email</label>
+    <input type="email" name="email" required />
+
+    <label>Password</label>
+    <input type="password" name="password" required />
+
+    <label>Role</label>
+    <select name="role" required>
+      <option value="donor">Donor</option>
+      <option value="org">Organization</option>
+      <option value="volunteer">Volunteer</option>
+      <option value="admin">Admin</option>
+    </select>
+
+    <button type="submit">Register</button>
+  </form>
+</section>
+{% endblock %}
+

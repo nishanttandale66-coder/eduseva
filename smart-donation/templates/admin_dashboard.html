@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Admin Dashboard</h2>
+  <div id="summary">
+    <p><strong>Total Donations:</strong> <span id="total_donations">-</span></p>
+    <p><strong>Average Daily Donations:</strong> <span id="avg_daily">-</span></p>
+    <p><strong>Top Category:</strong> <span id="top_category">-</span></p>
+    <p><strong>Total Beneficiaries Served:</strong> <span id="total_beneficiaries">-</span></p>
+  </div>
+
+  <div class="charts">
+    <canvas id="trendChart"></canvas>
+    <canvas id="categoryChart"></canvas>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
+

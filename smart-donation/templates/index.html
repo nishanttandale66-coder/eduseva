@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero card">
+  <div class="hero-text">
+    <p class="hero-kicker">SevaSetu • Smart Donation Network</p>
+    <h1>Connecting every act of giving to someone who truly needs it.</h1>
+    <p>
+      Connect families, event organizers, and individuals with orphanages, old-age homes,
+      and NGOs to reduce food and resource wastage through intelligent, transparent
+      distribution.
+    </p>
+    <div class="hero-actions">
+      <a class="btn" href="{{ url_for('donate') }}">Make a Donation</a>
+      <a class="btn secondary" href="{{ url_for('org_register') }}">Register Organization</a>
+    </div>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="card feature-card">
+    <h2>Donors</h2>
+    <p>Submit food, clothes, and essentials with pickup details in minutes.</p>
+  </div>
+  <div class="card feature-card">
+    <h2>Organizations</h2>
+    <p>Register orphanages, old-age homes, and NGOs to receive resources reliably.</p>
+  </div>
+  <div class="card feature-card">
+    <h2>Volunteers</h2>
+    <p>Coordinate pickups, deliveries, and outreach to maximize impact.</p>
+  </div>
+</section>
+{% endblock %}
+

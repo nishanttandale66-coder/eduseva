@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Submit a Donation</h2>
+  <form method="POST">
+    <label>Donation Type</label>
+    <select name="donation_type" required>
+      <option value="food">Food</option>
+      <option value="clothes">Clothes</option>
+      <option value="essentials">Essentials</option>
+    </select>
+
+    <label>Description</label>
+    <textarea name="description" required></textarea>
+
+    <label>Quantity</label>
+    <input type="number" step="0.1" name="quantity" />
+
+    <label>Unit</label>
+    <input type="text" name="unit" placeholder="kg, items etc." />
+
+    <label>Your Contact Number</label>
+    <input type="tel" name="contact_phone" placeholder="+91-XXXXXXXXXX" required />
+
+    <label>Pickup Address</label>
+    <textarea name="pickup_address" required></textarea>
+
+    <label>Preferred Pickup Time</label>
+    <input type="datetime-local" name="pickup_time" />
+
+    <button type="submit">Submit Donation</button>
+  </form>
+</section>
+{% endblock %}
+

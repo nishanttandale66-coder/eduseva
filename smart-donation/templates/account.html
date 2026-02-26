@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Your Account</h2>
+  {% if user %}
+  <p><strong>Name:</strong> {{ user["name"] }}</p>
+  <p><strong>Email:</strong> {{ user["email"] }}</p>
+  <p><strong>Role:</strong> {{ user["role"]|capitalize }}</p>
+  <p><strong>Member since:</strong> {{ user["created_at"] }}</p>
+  {% else %}
+  <p>We could not load your account details.</p>
+  {% endif %}
+</section>
+{% endblock %}
+

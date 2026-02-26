@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Volunteer Registration</h2>
+  <form method="POST">
+    <p>Your name and email are taken from your account.</p>
+
+    <label>Area / Locality</label>
+    <input type="text" name="area" required />
+
+    <label>Availability</label>
+    <input type="text" name="availability" placeholder="e.g., Weekends, 5–8 PM" required />
+
+    <button type="submit">Register as Volunteer</button>
+  </form>
+</section>
+{% endblock %}
+
